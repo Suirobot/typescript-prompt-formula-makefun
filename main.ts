@@ -4,20 +4,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // {PLACEHOLDERS} once and pastes the text to an AI coding agent to get a
 // clean, strict, fully tested TypeScript app in a single pass.
 const LINES: string[] = [
-  "Act as a senior TypeScript engineer. Build {APP}: {GOAL IN ONE LINE} for {USERS}. Stack: {STACK; default Node 22 + strict TS}.",
+  "Act as a senior TypeScript engineer. Build {APP}: {ONE-LINE GOAL} for {USERS}. Stack: {STACK; default Node 22, strict TS}.",
   "",
   "HARD RULES",
-  "1. strict:true. Ban `any`, `as` casts, @ts-ignore and non-null `!`. Model state with discriminated unions; validate every external input at the boundary ({SCHEMA; default zod}).",
-  "2. Fallible code returns Result<T,E> or throws a typed AppError subclass. No empty catch, no swallowed errors, no console.log shipped.",
-  "3. Zero TODOs, stubs or mock-data paths: every function finished.",
+  "1. strict:true; no `any`, `as`, @ts-ignore, non-null `!`. Unions for state; validate input at boundaries ({SCHEMA; default zod}).",
+  "2. Errors are values: return Result<T,E> or throw typed AppError subclasses. No empty catch, swallowed errors, or console.log.",
+  "3. One failing test per behavior/edge case, written before its code. No TODOs, stubs, mock paths.",
   "",
-  "METHOD",
-  "1. Restate the spec in 5 bullets. List assumptions; never pause to ask questions.",
-  "2. Types first. Then one failing test per behaviour and edge case. Then the least code that passes.",
-  "3. Self-check loop, repeat until green: `tsc --noEmit`, `{LINT; default eslint} --max-warnings 0`, `npm test`, `npm run build`. Fix causes, never the checker: no loosened config, no skipped or deleted tests.",
+  "GATES, loop until green: `tsc --noEmit`, `{LINT; default eslint} --max-warnings 0`, `npm test`, `npm run build`. Fix causes, never the checker: no loosened config, no skipped or deleted tests.",
+  "METHOD: restate spec in 5 bullets, list assumptions, don't ask; types -> tests -> least code that passes.",
   "",
-  "PROOF BEFORE 'SHIPPED': paste each gate's real output, the test count, files created, and every assumption a human must confirm. No proof, not shipped.",
-  "Swap: library -> add public-API type tests; CLI -> test exit codes and stderr.",
+  "PROOF OF SHIPPED: files created, each gate's real output, test count, assumptions to sign off. No proof = not shipped.",
+  "Variants: library -> type-test public API; CLI -> test exit codes + stderr.",
 ];
 
 const FORMULA = LINES.join("\n");
